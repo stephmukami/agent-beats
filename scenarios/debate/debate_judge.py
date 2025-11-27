@@ -7,7 +7,9 @@ from dotenv import load_dotenv
 from pydantic import BaseModel
 from typing import Literal
 
-load_dotenv()
+# load_dotenv()
+import os
+from dotenv import load_dotenv
 
 from google import genai
 from a2a.server.apps import A2AStarletteApplication
@@ -33,11 +35,20 @@ from debate_judge_common import DebateEval, debate_judge_agent_card
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("debate_judge")
 
+env_path = os.path.join(os.path.dirname(__file__), ".env")
+load_dotenv(env_path, override=True)
+
 
 class DebateJudge(GreenAgent):
     def __init__(self):
         self._required_roles = ["pro_debater", "con_debater"]
         self._required_config_keys = ["topic", "num_rounds"]
+
+        print("DEBUG: GOOGLE_API_KEY =", os.getenv("GOOGLE_API_KEY"))
+        print("DEBUG: GOOGLE_GENAI_USE_VERTEXAI =", os.getenv("GOOGLE_GENAI_USE_VERTEXAI"))
+
+
+
         self._client = genai.Client()
         self._tool_provider = ToolProvider()
 
