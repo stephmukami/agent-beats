@@ -8,4 +8,4 @@ load_dotenv(env_path, override=True)
 print("GOOGLE_API_KEY =", os.getenv("GOOGLE_API_KEY"))
 
 client = genai.Client()
-print("Client initialized successfully!")
+print("Client reinitialized successfully!")
